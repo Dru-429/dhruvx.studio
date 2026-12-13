@@ -2,7 +2,7 @@ import { socialProfiles } from "@/data/Social";
 
 // The apex and Vercel domains also serve this site, but www is the production host.
 export const canonicalOrigin = "https://www.dhruvx.studio";
-
+ 
 export const seo = {
   siteName: "Dhruv Sahoo",
   fullName: "Dhruv Sahoo",
