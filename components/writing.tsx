@@ -76,7 +76,7 @@ export function Writing() {
   const piece = active === null ? null : PIECES[active];
 
   return (
-    <section className="mt-14 relative mb-32 " aria-labelledby="writing-heading">
+    <section className="mt-12 relative mb-32 " aria-labelledby="writing-heading">
       <h2 id="writing-heading" className="type-h2 relative text-ink-dark">
         <Arrow />
         <span className="underline underline-offset-2">Writing & posts</span>

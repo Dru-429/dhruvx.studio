@@ -184,7 +184,7 @@ export function Portfolio ({ beforeFooter }: { beforeFooter?: ReactNode }) {
           <MoreFromMe />
           </LoadRevealSection>
           <LoadRevealSection index={3}>
-          <div className=' relative my-68 h-auto w-full3 lg:-left-30 lg:min-w-3xl'>
+          <div className=' relative  mt-10 mb-10 h-auto w-full3 lg:-left-30 lg:min-w-3xl'>
             <SpiderSense mono={mono} trackRef={area} />
           </div>
           </LoadRevealSection>
