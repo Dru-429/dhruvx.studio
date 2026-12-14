@@ -34,9 +34,9 @@ function NotebookHeader() {
     <>
       <span className='paper-date hidden md:relative type-body text-ink-dark'>{today}</span>
       <nav aria-label='Notebook navigation' className='ml-auto flex items-center gap-5'>
-        <Link href={isLab ? '/' : '/lab'} className='type-h3 text-ink-dark underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-dark'>
+        {/* <Link href={isLab ? '/' : '/lab'} className='type-h3 text-ink-dark underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-dark'>
           {isLab ? 'Home' : 'Lab'}
-        </Link>
+        </Link> */}
         <button type='button' className='font-toggle' role='switch' aria-checked={mono} aria-label='Use monospace font' onClick={() => setMono(on => !on)}>
           <span className='font-toggle-face'>
             <ALargeSmall className='font-toggle-glyph' aria-hidden />
