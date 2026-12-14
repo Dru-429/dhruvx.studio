@@ -5,7 +5,6 @@ import { applySiteTheme } from '@/lib/site-theme'
 import { clampTime } from '@/lib/temple-time'
 
 const STORAGE_KEY = 'notebook-preferences'
-const FONT_PREFERENCE_VERSION = 2
 type Preferences = {
   time: number
   setTime: Dispatch<SetStateAction<number>>
@@ -16,13 +15,13 @@ const PreferencesContext = createContext<Preferences | null>(null)
 
 export function SitePreferences({ children }: { children: ReactNode }) {
   const [time, setTime] = useState(0)
-  const [mono, setMono] = useState(true)
+  const [mono, setMono] = useState(false)
   const [ready, setReady] = useState(false)
   const currentTime = useRef(0)
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      let saved: Partial<{ time: number; mono: boolean; fontPreferenceVersion: number }> = {}
+      let saved: Partial<{ time: number; mono: boolean }> = {}
       try {
         const value: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
         if (value && typeof value === 'object') saved = value
@@ -31,7 +30,7 @@ export function SitePreferences({ children }: { children: ReactNode }) {
       currentTime.current = restoredTime
       applySiteTheme(restoredTime)
       setTime(restoredTime)
-      setMono(saved.fontPreferenceVersion === FONT_PREFERENCE_VERSION && typeof saved.mono === 'boolean' ? saved.mono : true)
+      setMono(typeof saved.mono === 'boolean' ? saved.mono : matchMedia('(width < 640px)').matches)
       setReady(true)
     })
     return () => cancelAnimationFrame(frame)
@@ -39,7 +38,7 @@ export function SitePreferences({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!ready) return
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ time, mono, fontPreferenceVersion: FONT_PREFERENCE_VERSION })) } catch { /* Storage is optional. */ }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ time, mono })) } catch { /* Storage is optional. */ }
   }, [time, mono, ready])
 
   useEffect(() => {
