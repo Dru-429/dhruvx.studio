@@ -181,8 +181,8 @@
   --baseline-offset: 0.55rem;   
   --header-height: calc(var(--line) * 3);
   --paper-margin: 6.5rem;
-  --font-hand: "Kalam", cursive;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-hand: var(--font-kalam), var(--font-jetbrains-mono), monospace;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 
   /* Notebook typography scale — sizes/weights/tracking stay; leading = paper line. */
   --type-h1-size: 34px;
@@ -442,8 +442,8 @@
   --tracking-caption: var(--type-caption-tracking);
   --tracking-micro: var(--type-micro-tracking);
 }
-@utility font-hand { font-family: var(--font-hand); }
-@utility font-mono-ui { font-family: var(--font-mono); }
+.font-hand { font-family: var(--font-hand); }
+.font-mono-ui { font-family: var(--font-mono); }
 /* Sticky preview: always Kalam, including when .is-mono is on <main> */
 .sticky-note,
 .is-mono .sticky-note {
